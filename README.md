@@ -47,6 +47,24 @@ On Windows you can also run:
 powershell -ExecutionPolicy Bypass -File .\scripts\run_5seed_experiment.ps1
 ```
 
+## Benchmark Site Configuration
+
+The repository includes a portable 10-site target map in
+`configs/sites.example.json`.
+
+- `github` and `odoo` are remote targets and do not need local Docker.
+- `4gaboards`, `agilefant`, `gadael`, `nextcloud`, `petclinic`,
+  `realworld`, `splittypie`, and `timeoff` are expected to be started with
+  Docker on localhost.
+
+See `docs/docker-sites.md` for the configured URLs, ports, and the 3-window
+manual run grouping. After starting the Docker containers on a new machine, you
+can check the configured ports without launching any WebExplor run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\check_site_ports.ps1
+```
+
 ## Run The Demo
 
 ```powershell
@@ -71,6 +89,9 @@ python -m pytest
 - `webexplor/canonical_recorder.py`: side-channel WebTest metric recorder
 - `webexplor/core.py`: WebExplor main loop
 - `webexplor/envs.py`: demo environment
+- `configs/sites.example.json`: portable 10-site target map
+- `docs/docker-sites.md`: Docker and remote target notes
+- `scripts/check_site_ports.ps1`: localhost port checker for Docker sites
 - `scripts/run_5seed_experiment.py`: portable 5-seed runner
 - `tests/`: focused tests for the reproduced algorithm
 
@@ -113,7 +134,10 @@ The recorder writes `output_data/newest.json` during the run and a timestamped
 The bundled `toy-demo` environment is for portable reproduction when the target
 machine has no benchmark websites configured. To run real sites, implement the
 `WebEnvironment` protocol in `webexplor/core.py` with Selenium, Playwright, or
-your own browser controller, then pass that environment into `WebExplor`.
+your own browser controller, then pass that environment into `WebExplor`. The
+site config files provide target URLs and Docker port expectations; they do not
+modify the native WebExplor algorithm or inject canonical recorder state back
+into the exploration loop.
 
 The recorder remains a side channel: it observes URL/action/action-result data
 and never feeds canonical state IDs, action counts, graph coverage, or novelty

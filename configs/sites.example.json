@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "description": "Portable benchmark target map for WebExplor/QExplore style runs. GitHub and Odoo are remote targets; all other sites are expected to be started with Docker on localhost.",
+  "policy": {
+    "remote_sites": [
+      "github",
+      "odoo"
+    ],
+    "docker_sites": [
+      "4gaboards",
+      "agilefant",
+      "gadael",
+      "nextcloud",
+      "petclinic",
+      "realworld",
+      "splittypie",
+      "timeoff"
+    ]
+  },
+  "run_groups": [
+    {
+      "name": "window-1",
+      "sites": [
+        "4gaboards",
+        "petclinic",
+        "agilefant"
+      ]
+    },
+    {
+      "name": "window-2",
+      "sites": [
+        "splittypie",
+        "realworld",
+        "nextcloud"
+      ]
+    },
+    {
+      "name": "window-3",
+      "sites": [
+        "gadael",
+        "timeoff",
+        "github",
+        "odoo"
+      ]
+    }
+  ],
+  "sites": [
+    {
+      "name": "4gaboards",
+      "entry_url": "http://localhost:3000",
+      "allowed_domains": [
+        "localhost",
+        "localhost:3000",
+        "127.0.0.1",
+        "127.0.0.1:3000"
+      ],
+      "docker_required": true,
+      "docker": {
+        "host": "localhost",
+        "port": 3000,
+        "service_hint": "4gaboards"
+      }
+    },
+    {
+      "name": "agilefant",
+      "entry_url": "http://localhost:8084/agilefant",
+      "allowed_domains": [
+        "localhost",
+        "localhost:8084",
+        "127.0.0.1",
+        "127.0.0.1:8084"
+      ],
+      "docker_required": true,
+      "docker": {
+        "host": "localhost",
+        "port": 8084,
+        "service_hint": "agilefant"
+      },
+      "auth": {
+        "login_url": "http://localhost:8084/agilefant/login"
+      }
+    },
+    {
+      "name": "gadael",
+      "entry_url": "http://localhost:3001",
+      "allowed_domains": [
+        "localhost",
+        "localhost:3001",
+        "127.0.0.1",
+        "127.0.0.1:3001"
+      ],
+      "docker_required": true,
+      "docker": {
+        "host": "localhost",
+        "port": 3001,
+        "service_hint": "gadael"
+      },
+      "auth": {
+        "login_url": "http://localhost:3001/#/login",
+        "preserve_hash_route": true
+      }
+    },
+    {
+      "name": "github",
+      "entry_url": "https://github.com",
+      "allowed_domains": [
+        "github.com",
+        "www.github.com"
+      ],
+      "docker_required": false,
+      "remote_note": "Public remote target; do not start Docker for this site."
+    },
+    {
+      "name": "nextcloud",
+      "entry_url": "http://localhost:8082/apps/files/",
+      "allowed_domains": [
+        "localhost",
+        "localhost:8082",
+        "127.0.0.1",
+        "127.0.0.1:8082"
+      ],
+      "docker_required": true,
+      "docker": {
+        "host": "localhost",
+        "port": 8082,
+        "service_hint": "nextcloud"
+      },
+      "auth": {
+        "login_url": "http://localhost:8082/login",
+        "username": "admin",
+        "password": "admin123"
+      }
+    },
+    {
+      "name": "odoo",
+      "entry_url": "https://runbot.odoo.com/",
+      "allowed_domains": [
+        "odoo.com",
+        "runbot.odoo.com"
+      ],
+      "docker_required": false,
+      "remote_note": "Remote runbot target; do not start Docker for this site."
+    },
+    {
+      "name": "petclinic",
+      "entry_url": "http://localhost:8081",
+      "allowed_domains": [
+        "localhost",
+        "localhost:8081",
+        "127.0.0.1",
+        "127.0.0.1:8081"
+      ],
+      "docker_required": true,
+      "docker": {
+        "host": "localhost",
+        "port": 8081,
+        "service_hint": "petclinic"
+      }
+    },
+    {
+      "name": "realworld",
+      "entry_url": "http://localhost:4203",
+      "allowed_domains": [
+        "localhost",
+        "localhost:4203",
+        "127.0.0.1",
+        "127.0.0.1:4203"
+      ],
+      "docker_required": true,
+      "docker": {
+        "host": "localhost",
+        "port": 4203,
+        "service_hint": "realworld"
+      },
+      "note": "Use this local Docker target for portable runs. Some older local configs pointed RealWorld at https://demo.realworld.show."
+    },
+    {
+      "name": "splittypie",
+      "entry_url": "http://localhost:4200",
+      "allowed_domains": [
+        "localhost",
+        "localhost:4200",
+        "127.0.0.1",
+        "127.0.0.1:4200"
+      ],
+      "docker_required": true,
+      "docker": {
+        "host": "localhost",
+        "port": 4200,
+        "service_hint": "splittypie"
+      }
+    },
+    {
+      "name": "timeoff",
+      "entry_url": "http://localhost:3002",
+      "allowed_domains": [
+        "localhost",
+        "localhost:3002",
+        "127.0.0.1",
+        "127.0.0.1:3002"
+      ],
+      "docker_required": true,
+      "docker": {
+        "host": "localhost",
+        "port": 3002,
+        "service_hint": "timeoff"
+      },
+      "auth": {
+        "login_url": "http://localhost:3002/login"
+      }
+    }
+  ]
+}
